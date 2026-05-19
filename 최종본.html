@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Director - Park Young Min</title>
+    <style>
+        :root {
+            --primary: #0062ff;
+            --primary-gradient: linear-gradient(135deg, #0062ff 0%, #00d2ff 100%);
+            --dark: #0a1931;
+            --gray-dark: #1e293b;
+            --gray-light: #f4f7fc;
+            --gray-muted: #64748b;
+            --border: #e2e8f0;
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Pretendard, "Noto Sans KR", sans-serif;
+            background-color: var(--gray-light);
+            color: var(--gray-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* 배경 데코레이션 */
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 98, 255, 0.06);
+            top: -100px;
+            right: -100px;
+        }
+        .glow-2 {
+            width: 600px;
+            height: 600px;
+            background: rgba(0, 210, 255, 0.04);
+            bottom: 10%;
+            left: -100px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 네비게이션 메인 바 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+        }
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: 0.05em;
+        }
+        .nav-contact-btn {
+            background: var(--dark);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .nav-contact-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* 히어로 인트로 섹션 */
+        .hero {
+            padding: 60px 0 100px 0;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 98, 255, 0.08);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 0.05em;
+        }
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+        }
+        .hero-title span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--gray-muted);
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 98, 255, 0.15);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 98, 255, 0.25);
+        }
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--dark);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--gray-light);
+            transform: translateY(-3px);
+        }
+
+        /* 인트로 프로필 이미지 프레임 */
+        .hero-image-wrap {
+            position: relative;
+        }
+        .hero-image-box {
+            width: 100%;
+            height: 480px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            background-color: #e2e8f0;
+        }
+        .hero-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .exp-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .exp-text {
+            font-size: 0.8rem;
+            color: var(--gray-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* 탭 구조 콘텐츠 섹션 */
+        .content-section {
+            padding: 60px 0 100px 0;
+        }
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+        }
+        .tab-btn {
+            flex: 1;
+            max-width: 200px;
+            padding: 12px 0;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-muted);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .tab-btn.active {
+            background: var(--dark);
+            color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 정보 카드 베이스 공통 */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title::before {
+            content: '';
+            width: 8px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Profile 정보 분할 레이아웃 */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .info-block label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .info-block p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .info-block span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--gray-muted);
+            margin-top: 4px;
+        }
+
+        /* Experience 타임라인 구조 */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px; bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px; top: 8px;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 4px rgba(0, 98, 255, 0.15);
+        }
+        .time-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .time-comp {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .time-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(0, 98, 255, 0.05);
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+        .time-role {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-muted);
+            margin-bottom: 12px;
+        }
+
+        /* [추가] 프로젝트 상세 레이아웃 고도화 패키지 */
+        .project-detail-card {
+            background: var(--gray-light);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+            border-left: 4px solid var(--dark);
+        }
+        .project-detail-card h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        .project-meta-info {
+            font-size: 0.88rem;
+            color: var(--gray-muted);
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .project-meta-info span strong {
+            color: var(--gray-dark);
+        }
+        .project-sub-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .project-sub-list li {
+            font-size: 0.92rem;
+            color: var(--gray-dark);
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+        .project-sub-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 핵심 역량 그리드 칩스 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .skill-group-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            width: 100%;
+            margin: 15px 0 8px 0;
+        }
+        .skill-group-title:first-child {
+            margin-top: 0;
+        }
+        .skill-chip {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .skill-chip:hover {
+            background: var(--dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio 미디어 그리드 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .portfolio-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+        .portfolio-thumb {
+            height: 200px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .portfolio-thumb img, .portfolio-thumb video {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .portfolio-thumb video { pointer-events: none; }
+        
+        .portfolio-placeholder {
+            font-size: 1.4rem; font-weight: 800; color: #555; text-transform: uppercase;
+        }
+        .portfolio-info {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .portfolio-name {
+            font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .portfolio-meta {
+            display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--gray-muted);
+        }
+        
+        /* 포맷별 인라인 배지 디자인 스타일 */
+        .badge {
+            padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; color: #fff; text-transform: uppercase;
+        }
+        .bg-image { background-color: #28a745; }
+        .bg-video { background-color: #dc3545; }
+        .bg-pdf { background-color: #ffc107; color: #333; }
+        .bg-html { background-color: #17a2b8; }
+
+        /* 팝업 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(10, 25, 49, 0.9);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .modal-body {
+            width: 85vw; height: 85vh;
+            background: #000000; border-radius: 24px; overflow: hidden;
+            position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .modal-close {
+            position: absolute; top: 20px; right: 25px;
+            color: #ffffff; font-size: 2.5rem; font-weight: 300;
+            cursor: pointer; z-index: 2101; line-height: 1;
+        }
+        .modal-view {
+            width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+        }
+        .modal-view img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .modal-view video { width: 100%; height: 100%; background: #000; }
+        .modal-view iframe { width: 100%; height: 100%; border: none; background: #ffffff; }
+
+        /* 하단 푸터 */
+        footer {
+            background: var(--dark);
+            color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 12px; }
+        .footer-text { font-size: 0.9rem; color: var(--gray-muted); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; padding-bottom: 60px; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-desc { margin: 0 auto 30px auto; }
+            .hero-cta { justify-content: center; }
+            .hero-image-box { height: 380px; max-width: 400px; margin: 0 auto; }
+            .experience-badge { left: 50%; transform: translateX(-50%); bottom: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-logo">YM.DIR</div>
+            <a href="mailto:indream2003@naver.com" class="nav-contact-btn">Contact Me</a>
+        </nav>
+
+        <section class="hero">
+            <div>
+                <span class="hero-badge">MARKETING DIRECTOR</span>
+                <h1 class="hero-title">성장을 리드하는<br><span id="typing-text"></span></h1>
+                <p class="hero-desc">10년 이상의 전문 광고 대행 경력을 바탕으로 조달청 공공 PR 및 SNS 마케팅 경쟁 입찰 제안을 총괄해 온 프로젝트 매니저(PM)형 마케팅 디렉터입니다.</p>
+                <div class="hero-cta">
+                    <a href="#content-area" class="btn btn-primary" onclick="switchTab('exp')">경력 및 프로젝트 성과</a>
+                    <a href="https://www.naver.com" target="_blank" class="btn btn-secondary">포트폴리오 보기</a>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <div class="hero-image-box">
+                    <img src="me.jpg" alt="박영민 프로필 사진" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60'">
+                </div>
+                <div class="experience-badge">
+                    <div class="exp-num">10+</div>
+                    <div class="exp-text">Years Experience</div>
+                </div>
+            </div>
+        </section>
+
+        <div id="content-area" class="content-section">
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="changeTab(event, 'profile')">Profile</button>
+                <button class="tab-btn" onclick="changeTab(event, 'exp')">Experience & Projects</button>
+                <button class="tab-btn" onclick="changeTab(event, 'skills')">Expertise</button>
+                <button class="tab-btn" onclick="changeTab(event, 'works')">Portfolio</button>
+            </div>
+
+            <div id="profile" class="tab-content active">
+                <div class="card">
+                    <h2 class="card-title">기본 정보</h2>
+                    <div class="profile-grid">
+                        <div class="info-block"><label>이름</label><p>박영민 (Park Young Min)</p></div>
+                        <div class="info-block"><label>연락처</label><p>010-3649-6758</p></div>
+                        <div class="info-block"><label>이메일</label><p>indream2003@naver.com</p></div>
+                        <div class="info-block"><label>상주지</label><p>서울특별시 양천구 목동</p></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2 class="card-title">학력 사항</h2>
+                    <div class="profile-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="info-block"><label>고려대학교 경영대학원</label><p>경영학 석사 <span>마케팅 및 브랜드 전략 전공 (2015.06 - 2017.07)</span></p></div>
+                        <div class="info-block"><label>성균관대학교</label><p>마케팅학 학사 <span>미디어 커뮤니케이션 연계 수료 (2011.03 - 2015.02)</span></p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exp" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">경력스토리 및 수행 프로젝트 (Project Milestones)</h2>
+                    <div class="timeline">
+                        
+                        <div class="timeline-item">
+                            <div class="time-meta">
+                                <span class="time-comp">이노베이트 마케팅</span>
+                                <span class="time-date">2021 - 2023</span>
+                            </div>
+                            <div class="time-role">마케팅 디렉터 / 총괄 PM</div>
+                            <p>B2B 테크 산업 및 정부 산하기관 마케팅 총괄 리드. 리드 확보 수 45% 증가 및 제안 참여 입찰 계약 수주 구조 개선 기여.</p>
+                            
+                            <div class="project-detail-card">
+                                <h4>Project A. 국가 공공 PR 및 제안 경쟁입찰 수주 캠페인</h4>
+                                <div class="project-meta-info">
+                                    <span>• <strong>Role:</strong> 총괄 제안 PM 및 전략 수립</span>
+                                    <span>• <strong>Tech & Tools:</strong> GA4, PPT, 제안요청서(RFP) 분석 엔진</span>
+                                </div>
+                                <ul class="project-sub-list">
+                                    <li>정부 부처 및 산하기관 대상 나라장터 조달 입찰 제안서 기획 및 PT 총괄 진행</li>
+                                    <li>기관 요구 조건(RFP) 분석 기반 정량적 KPI 설계로 경쟁사 대비 기술 점수 우위 확보 (입찰 성공률 25% 향상)</li>
+                                    <li>B2B 리드 제너레이션 타겟 광고 매체 최적화 운영을 통해 획득 단가(CPA) 22% 감소 실현</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-meta">
+                                <span class="time-comp">크리에이티브 솔루션</span>
+                                <span class="time-date">2019 - 2021</span>
+                            </div>
+                            <div class="time-role">시니어 마케팅 매니저 / 운영 총괄</div>
+                            <p>공공 부문 대형 채널 및 디지털 광고 대행 총괄. 크리에이티브 파트 조율 및 통합 커뮤니케이션 리드.</p>
+                            
+                            <div class="project-detail-card">
+                                <h4>Project B. 공공기관(국립중앙도서관, 중기부 등) 통합 SNS 운영 대행 프로젝트</h4>
+                                <div class="project-meta-info">
+                                    <span>• <strong>Role:</strong> 파트 리더 및 콘텐츠 디렉팅</span>
+                                    <span>• <strong>Tech & Tools:</strong> MangoBoard, 카드뉴스 프레임, SNS 매니저 툴</span>
+                                </div>
+                                <ul class="project-sub-list">
+                                    <li>국립중앙도서관, 중소벤처기업부 등 누적 약 20여 개 이상의 공공기관 공식 SNS 계정 통합 운영 총괄</li>
+                                    <li>정부 정책 대국민 홍보를 위한 인포그래픽, 브랜디드 숏폼 비디오 가이드라인 설계 및 배포</li>
+                                    <li>멀티채널 콘텐츠 연계 전략 수립으로 주요 SNS 채널 유기적 타겟 도달률 전년 대비 140% 돌파</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="time-meta">
+                                <span class="time-comp">브랜드빌더스</span>
+                                <span class="time-date">2017 - 2019</span>
+                            </div>
+                            <div class="time-role">마케팅 스페셜리스트</div>
+                            <p>소셜미디어 초기 채널 빌드업 및 브랜드 콘텐츠 가이드라인 수립. 디지털 브랜딩 향상을 위한 인플루언서 연계 프로모션 실현.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">프로젝트 성과 요약 (Key Highlights)</h2>
+                    <div class="timeline">
+                        <div class="timeline-item" style="margin-bottom: 20px;">
+                            <div class="time-meta">
+                                <span class="time-comp" style="font-size: 1.1rem; color: var(--dark);">누적 20개 공공기관 SNS 채널 활성화</span>
+                                <span class="time-date" style="background: var(--dark); color: #fff;">PM</span>
+                            </div>
+                            <p style="font-size: 0.92rem; margin-top: 5px;">엄격한 법적·행정적 가이드라인 준수가 필수적인 공공 영역 마케팅에서, 정책 유관 콘텐츠의 트렌디한 재해석을 통해 시민 참여와 유기적 지표 성장을 안정적으로 이끌어냈습니다.</p>
+                        </div>
+                        <div class="timeline-item" style="margin-bottom: 0;">
+                            <div class="time-meta">
+                                <span class="time-comp" style="font-size: 1.1rem; color: var(--dark);">수억 원 규모 국가 과제 경쟁 입찰 수주</span>
+                                <span class="time-date" style="background: var(--dark); color: #fff;">전략 제안 PL</span>
+                            </div>
+                            <p style="font-size: 0.92rem; margin-top: 5px;">조달청 제안요청서(RFP)의 숨은 니즈를 파악하여, 타겟 분석에 기반한 정밀한 매체 믹스 솔루션과 데이터 기반 실행 계획서를 도출해 높은 기술 점수로 프로젝트를 수주했습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skills" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">핵심 실무 역량</h2>
+                    <div class="skills-container">
+                        <div class="skill-group-title">💬 Strategy & PR</div>
+                        <span class="skill-chip">디지털 마케팅 전략 수립</span>
+                        <span class="skill-chip">공공기관 PR 및 캠페인</span>
+                        <span class="skill-chip">브랜드 콘텐츠 기획</span>
+                        <span class="skill-chip">소셜미디어 빌드업</span>
+
+                        <div class="skill-group-title">📊 Analytics & Management</div>
+                        <span class="skill-chip">데이터 분석 및 그로스핵</span>
+                        <span class="skill-chip">SEO / SEM 퍼포먼스</span>
+                        <span class="skill-chip">경쟁 입찰 제안서 작성</span>
+                        <span class="skill-chip">PM (프로젝트 총괄 관리)</span>
+
+                        <div class="skill-group-title">🤖 Future Tech & Tools</div>
+                        <span class="skill-chip">생성형 AI 마케팅 툴 응용</span>
+                        <span class="skill-chip">디지털 협업 툴 마스터</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title">자격 자격 및 수상 내역 (Certificates & Awards)</h2>
+                    <div class="profile-grid" style="grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div>
+                            <div class="info-block" style="margin-bottom: 15px;"><label>구글 애널리틱스 인증</label><p>GA4 고급 분석 자격 수료</p></div>
+                            <div class="info-block"><label>한국정보통신진흥협회</label><p>검색광고마케터 1급</p></div>
+                        </div>
+                        <div>
+                            <div class="info-block" style="margin-bottom: 15px;"><label>우수 프로젝트 PM 상 수여 (2022)</label><p>이노베이트 마케팅 내부 성과 탑 어워드</p></div>
+                            <div class="info-block"><label>공공 커뮤니케이션 캠페인 최우수상 (2020)</label><p>디지털 PR 부문 클라이언트 감사패 수여</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="works" class="tab-content">
+                <div class="portfolio-grid" id="portfolioContainer">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="mediaModal">
+        <div class="modal-body">
+            <span class="modal-close" id="closeBtn">&times;</span>
+            <div class="modal-view" id="modalView"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">PARK YOUNG MIN</div>
+            <div class="footer-text">&copy; 2026 Park Young Min. All Rights Reserved. Designed for Professional PM.</div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 타이핑 이펙트 스크립트
+        const txt = "박영민입니다.";
+        const speed = 150;
+        let i = 0;
+        function typing() {
+            if (i < txt.length) {
+                document.getElementById("typing-text").innerHTML += txt.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            }
+        }
+        window.addEventListener('DOMContentLoaded', typing);
+
+        // 2. 인터랙티브 상단 탭 전환 제어
+        function changeTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            const tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            if(evt) evt.currentTarget.classList.add("active");
+        }
+
+        function switchTab(tabName) {
+            changeTab(null, tabName);
+            const btns = document.getElementsByClassName("tab-btn");
+            for(let b of btns) {
+                if(b.textContent.toLowerCase() === tabName || b.textContent === "Experience & Projects" && tabName === 'exp') {
+                    b.classList.add("active");
+                } else {
+                    b.classList.remove("active");
+                }
+            }
+        }
+
+        // 3. 미디어 저장소 포트폴리오 데이터 매칭 엔진
+        const mediaData = [
+            { name: "브랜드 메인 키비주얼 디자인", type: "image", format: "PNG", size: "3.2 MB", src: "media/main_visual.png" },
+            { name: "공공기관 소셜 캠페인 성과 비디오", type: "video", format: "MP4", size: "18.4 MB", src: "media/campaign_video.mp4" },
+            { name: "통합 마케팅 입찰 전략 제안서", type: "pdf", format: "PDF", size: "4.1 MB", src: "media/strategy_proposal.pdf" },
+            { name: "인터랙티브 마케팅 웹 프로토타입", type: "html", format: "HTML", size: "Web Link", src: "media/sub_project.html" },
+            { name: "프로젝트 통합 성과 리포트 대시보드", type: "html", format: "Link", size: "External", src: "https://www.naver.com" }
+        ];
+
+        const container = document.getElementById('portfolioContainer');
+        const modal = document.getElementById('mediaModal');
+        const modalView = document.getElementById('modalView');
+        const closeBtn = document.getElementById('closeBtn');
+
+        function renderPortfolio() {
+            mediaData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'portfolio-card';
+                
+                let thumbContent = '';
+                if(item.type === 'image') {
+                    thumbContent = `<img src="${item.src}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="portfolio-placeholder" style="display:none;">🖼️ IMAGE</div>`;
+                } else if(item.type === 'video') {
+                    thumbContent = `<video src="${item.src}" muted autoplay loop playsinline></video>`;
+                } else if(item.type === 'pdf') {
+                    thumbContent = `<div class="portfolio-placeholder">📄 PDF 문서</div>`;
+                } else if(item.type === 'html') {
+                    thumbContent = `<div class="portfolio-placeholder">🌐 WEB / HTML</div>`;
+                }
+
+                card.innerHTML = `
+                    <div class="portfolio-thumb">${thumbContent}</div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-name">${item.name}</div>
+                        <div class="portfolio-meta">
+                            <span class="badge bg-${item.type}">${item.format}</span>
+                            <span>${item.size}</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => openMediaModal(item));
+                container.appendChild(card);
+            });
+        }
+
+        // 4. 모달 인라인 컨트롤러 및 실행 엔진
+        function openMediaModal(item) {
+            modalView.innerHTML = '';
+            if(item.type === 'image') {
+                modalView.innerHTML = `<img src="${item.src}" alt="${item.name}">`;
+            } else if(item.type === 'video') {
+                modalView.innerHTML = `<video src="${item.src}" controls autoplay></video>`;
+            } else if(item.type === 'pdf' || item.type === 'html') {
+                modalView.innerHTML = `<iframe src="${item.src}"></iframe>`;
+            }
+            modal.style.display = 'flex';
+        }
+
+        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; modalView.innerHTML=''; });
+        modal.addEventListener('click', (e) => { if(e.target === modal) { modal.style.display = 'none'; modalView.innerHTML=''; } });
+
+        window.onload = function() {
+            renderPortfolio();
+        };
+    </script>
+</body>
+</html>
